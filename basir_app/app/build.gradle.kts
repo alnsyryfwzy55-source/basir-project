@@ -12,7 +12,7 @@ android {
         targetSdk = 34
         versionCode = 2
         versionName = "2.0.0"
-        ndk { abiFilters += listOf("arm64-v8a") }                  // هواتف 64 بت فقط: يبقي الحجم معقولاً (OpenCV وSciPy وNumPy)
+        ndk { abiFilters += listOf((project.findProperty("abi") as String?) ?: "arm64-v8a") }   // الافتراضي 64 بت للهواتف؛ x86_64 لاختبار المحاكي في CI                  // هواتف 64 بت فقط: يبقي الحجم معقولاً (OpenCV وSciPy وNumPy)
     }
     signingConfigs {
         getByName("debug") {
