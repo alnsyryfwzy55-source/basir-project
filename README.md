@@ -83,3 +83,7 @@ python tools/check_traceability.py  # كل متطلب مرتبط باختبار
 ## النموذج والبيانات
 
 نموذج التقسيم دُرّب على مجموعة **Periorbital Segmentation** العامة (Zenodo، CC BY 4.0) بدفاتر في `training/`. لا تُرفع صور أشخاص إلى المستودع. تفاصيل التراخيص في [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## الترخيص
+
+MIT، انظر ملف `LICENSE`. المكتبات الخارجية وتراخيصها في `THIRD_PARTY_NOTICES.md`.
