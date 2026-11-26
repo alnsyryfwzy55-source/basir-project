@@ -26,4 +26,4 @@
 - مصدر `camera_native` والصور المقصوصة تغيّر أبعاد الصورة المحفوظة (تُحفظ المقصوصة، ويُسجَّل صندوق القص والحجم الأصلي في بيانات اللقطة).
 
 ## الاختبارات
-`test_fr04_capture_guidance_config_is_served_with_acceptance_limits`؛ سكربتات Playwright: (سكربت متصفح يدوي غير مضمَّن)، `platform_nav_e2e.js`.
+`test_fr04_capture_guidance_config_is_served_with_acceptance_limits`؛ اختبارات الواجهة بالمتصفح في `tests/e2e/`.
