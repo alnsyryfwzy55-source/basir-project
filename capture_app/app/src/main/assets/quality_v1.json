@@ -1,0 +1,33 @@
+{
+  "version": "quality_v1",
+  "note": "عتبات مبدئية DRAFT غير مجمّدة سريرياً (قاعدة 7). التغيير يرفع الإصدار.",
+  "gate": {
+    "ipd_frac_min": 0.32,
+    "ipd_frac_max": 0.55,
+    "roll_max_deg": 6.0,
+    "yaw_max": 0.12,
+    "ear_min": 0.1,
+    "sharp_min": 25.0,
+    "overexp_max": 0.03,
+    "luma_min": 45.0,
+    "luma_max": 215.0,
+    "gaze_h_max": 0.14,
+    "gaze_v_max": 0.3
+  },
+  "validator": {
+    "min_px_per_mm_a": 20.0,
+    "min_px_per_mm_b": 10.0,
+    "sharp_min": 25.0,
+    "overexp_max": 0.03,
+    "luma_min": 45.0,
+    "luma_max": 215.0,
+    "ear_min": 0.12,
+    "roll_max_deg": 8.0,
+    "yaw_max": 0.2,
+    "gaze_h_max": 0.16,
+    "gaze_v_max": 0.32,
+    "min_long_side_px": 1600,
+    "max_rejects_in_row": 3,
+    "camera_allow_tier_b": true
+  }
+}

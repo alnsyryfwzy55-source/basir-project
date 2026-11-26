@@ -1,0 +1,17 @@
+{
+ "noise": {
+  "passed": true,
+  "upper95_mm": 0.002562917,
+  "window_std_mm": 0.002171103
+ },
+ "quality": {
+  "mean_luma": 193.4831,
+  "ok": true,
+  "sharpness": 125.9069
+ },
+ "sticker": {
+  "cx": 321.0,
+  "cy": 241.0,
+  "px_per_mm": 12.034682
+ }
+}

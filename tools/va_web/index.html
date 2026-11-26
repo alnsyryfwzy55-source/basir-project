@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص حدة البصر</title>
+<style>
+body{margin:0;background:#fff;color:#111;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+main{width:min(720px,94vw);padding:24px 0;text-align:center}
+button{font-size:1.1rem;padding:.6rem 1.4rem;margin:.4rem;border:1px solid #333;border-radius:8px;background:#f3f3f3;cursor:pointer}
+input{font-size:1.1rem;width:7rem;padding:.3rem;text-align:center}
+.note{font-size:.9rem;color:#555}
+#card{height:54px;border:2px solid #000;background:#e8e8e8;margin:16px auto;border-radius:6px;display:flex;align-items:center;justify-content:center}
+#trial{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;align-items:center;justify-content:center}
+#trial img{image-rendering:pixelated}
+#hint{position:fixed;bottom:12px;font-size:.9rem;color:#777}
+</style></head><body>
+<main id="setup">
+<div id="stationbox" hidden><h2>اختبار حدة البصر</h2><p>اجلس على المقعد المعلَّم، وأبقِ نظارتك إن كنت ترتديها، ثم اضغط ابدأ.</p></div>
+<div id="manual"><h2>فحص حدة البصر على شاشة الحاسوب</h2>
+<div id="screenbox" class="note" style="font-size:1rem;color:#14683a">جارٍ قراءة حجم الشاشة…</div>
+<div id="diagbox" hidden><p>لم نستطع قراءة حجم الشاشة تلقائياً. اكتب <b>قطر الشاشة بالبوصة</b> (مكتوب في مواصفات الجهاز، مثل 15.6 أو 14 أو 24):
+<input id="diag" type="number" step="0.1" min="5" max="90" placeholder="15.6"></p></div>
+<div id="distbox"><p>المسافة المطلوبة: <b id="distshow">150</b> سم من الشاشة. <span class="note" id="disthint"></span></p></div>
+<details style="margin:12px 0"><summary>إعدادات متقدمة (اختيارية)</summary>
+<p><label>المسافة بالسنتمتر: <input id="dist" type="number" value="150" min="100" max="800"></label></p>
+<p><label><input id="usecard" type="checkbox"> أعايِر حجم الشاشة ببطاقة بنكية (أدق)</label></p>
+<p>ضع بطاقة بنكية (ISO ID-1) على الشاشة، وعدّل العرض بالسهمين ← → حتى يطابق عرضه عرض البطاقة تماماً.</p>
+<div id="card"></div>
+<p class="note">العرض الحالي: <span id="cw"></span> بكسل جهاز</p></details>
+<p class="note">لتجنب هذه الخطوات كلها: يهيّئ المشرف المحطة مرة واحدة (python -m tools.set_station).</p></div>
+<p><label><input id="glasses" type="checkbox"> أرتدي نظارتي الطبية الآن</label></p>
+<p><label><input id="pinhole" type="checkbox"> أضف اختبار الثقب (لكشف الخطأ الانكساري: ثقب صغير في ورقة أو بطاقة)</label></p>
+<p>اضغط السهم الذي يشير إليه <b>فتح</b> الحلقة (الحرف C). إن لم ترَ شيئاً اضغط المسافة (Space). خمّن ولا تتردد.</p>
+<button id="go">ابدأ (العين اليمنى أولاً)</button>
+<p id="err" class="note"></p>
+</main>
+<div id="trial"><div id="msg" style="font-size:1.2rem;margin:1rem"></div><img id="im" alt=""><div id="hint">الأسهم للإجابة · Space = لا أرى</div></div>
+<main id="done" style="display:none"></main>
+<script>
+const dpr=()=>window.devicePixelRatio||1;
+let cardCss=Math.round(85.6*3.78), state="setup", t0=0;
+const $=id=>document.getElementById(id);
+let station=null;const stationP=fetch("/api/station").then(r=>r.json()).then(j=>{if(j&&j.px_per_mm){station=j;$("manual").hidden=true;$("stationbox").hidden=false}}).catch(()=>{});
+function drawCard(){const c=$("card");c.style.width=cardCss+"px";$("cw").textContent=(cardCss*dpr()).toFixed(1)}
+drawCard();
+let cal=null,distCfg=1500;
+(async()=>{
+ const W=Math.round(screen.width*dpr()),H=Math.round(screen.height*dpr());
+ try{const c=await (await fetch("/api/p/screen-tests/config")).json();distCfg=c.va.default_distance_mm;$("dist").value=distCfg/10;$("distshow").textContent=distCfg/10;$("disthint").textContent=c.va.distance_hint_ar||""}catch(e){}
+ await stationP;
+ if(station){$("screenbox").hidden=true;$("diagbox").hidden=true;$("distbox").hidden=true;return}
+ try{const r=await (await fetch(`/api/p/screen-size?w=${W}&h=${H}`)).json();
+  if(r.ok){cal={ppm:r.px_per_mm,src:r.source,diag:r.diag_in};$("screenbox").textContent=`حجم الشاشة: ${r.diag_in.toFixed(1)} بوصة (قُرئ تلقائياً من الشاشة) ✓`;return}
+ }catch(e){}
+ $("screenbox").hidden=true;$("diagbox").hidden=false})();
+$("dist").oninput=()=>{$("distshow").textContent=$("dist").value};
+addEventListener("keydown",e=>{
+ if(state==="setup"){ if(e.key==="ArrowRight"){cardCss+=1;drawCard()} if(e.key==="ArrowLeft"){cardCss-=1;drawCard()} return}
+ if(state==="trial"){
+  const m={ArrowRight:"right",ArrowLeft:"left",ArrowUp:"up",ArrowDown:"down"," ":"none"};
+  if(e.key in m){e.preventDefault();answer(m[e.key])}
+ } else if(state==="switch"&&e.key==="Enter"){ready()}
+});
+async function api(path,body){const r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});return r.json()}
+let calInfo={};
+$("go").onclick=async()=>{
+ let ppm,src;
+ if(station){ppm=station.px_per_mm;src="station"}
+ else if($("usecard").checked){ppm=(cardCss*dpr())/85.6;src="card"}
+ else if(cal){ppm=cal.ppm;src=cal.src}
+ else{
+  const dg=parseFloat($("diag").value),w=screen.width*dpr(),h=screen.height*dpr();
+  if(!(dg>=5&&dg<=90)){$("err").textContent="اكتب قطر الشاشة بالبوصة (مثلاً 15.6)";return}
+  const j=await (await fetch(`/api/p/screen-size?w=${Math.round(w)}&h=${Math.round(h)}&diag=${dg}`)).json();
+  if(!j.ok){$("err").textContent="قطر غير معقول لهذه الشاشة";return}
+  ppm=j.px_per_mm;src="diagonal"}
+ const distMm=station?station.distance_mm:parseFloat($("dist").value)*10;calInfo={cal_source:src,px_per_mm:ppm,distance_mm:distMm};
+ const r=await api("/api/start",{distance_mm:distMm,px_per_mm:ppm,screen_w_px:screen.width*dpr(),screen_h_px:screen.height*dpr(),pinhole:$('pinhole').checked,wears_correction:$('glasses').checked});
+ if(r.error){$("err").textContent=r.error;return}
+ $("setup").style.display="none";$("trial").style.display="flex";if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+ next()};
+async function next(){
+ const t=await api("/api/trial");
+ if(t.state==="switch"){state="switch";$("im").style.display="none";$("msg").textContent=t.message+" ثم اضغط Enter";return}
+ if(t.state==="finished"){finish(t.result);return}
+ $("im").style.display="block";$("msg").textContent="";
+ const im=$("im");im.onload=()=>{im.style.width=(im.naturalWidth/dpr())+"px";im.style.height=(im.naturalHeight/dpr())+"px";t0=performance.now();state="trial"};
+ im.src="/trial.png?i="+t.index;state="loading"}
+async function answer(d){state="loading";const rt=performance.now()-t0;await api("/api/answer",{dir:d,rt_ms:rt});next()}
+async function ready(){await api("/api/ready",{});next()}
+const PAT=new URLSearchParams(location.search).get("patient");
+async function saveTest(r){if(!PAT)return;try{await fetch("/api/p/screen-tests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({patient_id:PAT,kind:"va",summary:r.summary,detail:{decision:r.decision,refractive:r.refractive,calibration:calInfo}})})}catch(e){}}
+function finish(r){saveTest(r);state="done";$("trial").style.display="none";if(document.fullscreenElement)document.exitFullscreen();
+ const m=$("done");m.style.display="block";const S=r.summary,E=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ const I={ok:"✓",refer:"!",unsure:"؟"},T={ok:"طبيعي",refer:"يستحق الفحص",unsure:"غير حاسم"},C={ok:"#14683a",refer:"#a4231b",unsure:"#7a4f00"},B={ok:"#e4f4ea",refer:"#fbe9e7",unsure:"#fff3d6"};
+ let h=`<div style="border:3px solid ${C[S.overall.level]};background:${B[S.overall.level]};border-radius:18px;padding:18px;text-align:right;display:flex;gap:16px"><span style="font:700 2.2rem/1 system-ui;color:${C[S.overall.level]}">${I[S.overall.level]}</span><div><h2 style="margin:0;color:${C[S.overall.level]}">${E(S.overall.title)}</h2><p style="margin:.3em 0 0">${E(S.overall.message)}</p></div></div>`;
+ S.items.forEach(i=>h+=`<div style="text-align:right;border:1px solid #d9dde3;border-inline-start:8px solid ${C[i.level]};border-radius:12px;padding:10px 14px;margin:12px 0"><div style="display:flex;justify-content:space-between"><b>${E(i.title)}</b><span style="color:${C[i.level]};font-weight:700">${I[i.level]} ${T[i.level]}</span></div>${i.value?`<div style="font-weight:700;font-size:1.15rem">${E(i.value)}</div>`:""}<div>${E(i.message)}</div></div>`);
+ (S.notes||[]).forEach(n=>h+=`<div style="background:#fff3d6;color:#7a4f00;border-radius:10px;padding:10px 14px;text-align:right;margin:10px 0">${E(n)}</div>`);
+ h+=`<div style="margin-top:16px"><button onclick="location.reload()">اختبار جديد</button> <button onclick="location.href='/#/tests'">العودة إلى المنصة</button></div><details style="margin-top:14px;text-align:right"><summary>تفاصيل تقنية</summary><pre dir="ltr" style="text-align:left;white-space:pre-wrap;font-size:.8rem">${E(JSON.stringify({decision:r.decision,refractive:r.refractive,quality:r.quality},null,1))}</pre></details>`;
+ m.innerHTML=h}
+</script></body></html>

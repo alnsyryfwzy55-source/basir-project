@@ -1,0 +1,56 @@
+name: ci
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - run: python tools/check_traceability.py
+      - run: python -m pytest -q
+  basira-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Accept Android SDK licenses (SDK is preinstalled on ubuntu-latest)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: "8.9"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}          # بايثون البناء يجب أن يطابق نسخة التطبيق (3.10): SciPy 1.8.1 يشترط <3.11
+      - name: Stage platform core, model and MediaPipe into app assets (ADR-39)
+        run: bash basira_app/stage_platform.sh
+      - name: Fetch MediaPipe face landmarker model for the capture module (not stored in git)
+        run: curl -fL -o capture_app/app/src/main/assets/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+      - name: Unit tests (app + capture module) and debug APK (Basira mobile)
+        working-directory: basira_app
+        run: gradle :app:testDebugUnitTest :capture:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Verify APK
+        run: |
+          APK=basira_app/app/build/outputs/apk/debug/app-debug.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          ls -l "$APK"; sha256sum "$APK"
+          "$BT/apksigner" verify --verbose --print-certs "$APK" || true
+          "$BT/aapt" dump badging "$APK" | head -20 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basira-mobile-debug-apk
+          path: basira_app/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish Basira APK as a direct download (pre-release latest-basira-apk)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp basira_app/app/build/outputs/apk/debug/app-debug.apk basira.apk
+          SIZE=$(stat -c%s basira.apk); SHA=$(sha256sum basira.apk | cut -d' ' -f1)
+          gh release delete latest-basira-apk --cleanup-tag --yes || true
+          gh release create latest-basira-apk basira.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Basira mobile - latest APK" --notes "Direct APK, runs standalone on the phone (no computer). Commit $GITHUB_SHA. Size: $SIZE bytes. SHA-256: $SHA"

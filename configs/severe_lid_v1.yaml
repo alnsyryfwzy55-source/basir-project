@@ -1,0 +1,5 @@
+# عين واحدة شبه مغلقة والأخرى مفتوحة: إحالة (تدلٍ شديد لا يُقاس بالملم) بدل رفض الصورة (مسودة DRAFT، قاعدة 7). ADR-46.
+version: severe_lid_v1
+status: DRAFT
+one_eye_closed:
+  other_eye_min_visible_fraction: 0.5      # أدنى نسبة قزحية مرئية في العين الأخرى لنعدّها مفتوحة (حد الإغلاق نفسه في pipeline_v1.blink)

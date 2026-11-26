@@ -1,0 +1,8 @@
+# أصل الصورة بالخصائص (ADR-48): صورة المعرض أو كاميرا النظام تدخل القرار إن أثبتت بياناتها أنها لقطة كاميرا لم تُعدَّل.
+# عتبات DRAFT تنتظر طبيباً ومراجعة؛ الفشل يعني «أرشيف فقط» لا رفضاً للصورة.
+version: 1
+require_fields: [make, model, datetime_original, exposure_time, px_x, px_y]   # الأبعاد الأصلية إلزامية: ملف الكاميرا غير المعدَّل يحملها دائماً، وغيابها علامة تعديل أو قص
+editing_software_keywords: [photoshop, lightroom, snapseed, picsart, facetune, canva, gimp, vsco, beauty, meitu, remini, "adobe", "instagram", "whatsapp", "telegram"]
+dims_must_match_exif: true         # بُعدا الصورة الفعلي = بُعدا EXIF الأصليين: لا قص ولا تصغير بعد التصوير
+dims_tolerance_px: 2
+max_age_days: 365                  # لقطة قديمة جداً ليست فحصاً حالياً

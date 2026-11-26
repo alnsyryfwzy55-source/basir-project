@@ -1,0 +1,20 @@
+version: calibration_synthetic_v1
+source: synthetic_eye_model_NOT_CLINICAL
+status: DRAFT_SYNTHETIC
+note: PD = a1*v_mm + a3*v_mm^3 لكل محور؛ x موجب نحو يمين الصورة، y موجب لأسفل؛ العين
+  تنظر إلى الكاميرا عند الصفر
+eyes:
+  OD:
+    x:
+      a1: -19.0623
+      a3: -0.3906
+    y:
+      a1: -19.1187
+      a3: -0.3939
+  OS:
+    x:
+      a1: -19.0679
+      a3: -0.3886
+    y:
+      a1: -19.1224
+      a3: -0.393

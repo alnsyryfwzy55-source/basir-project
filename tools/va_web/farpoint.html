@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقدير قصر النظر</title>
+<style>
+body{margin:0;background:#f6f7f9;color:#14181f;font:19px/1.65 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px;text-align:center}
+.card{background:#fff;border:1px solid #d9dde3;border-radius:14px;padding:14px 18px;margin:14px 0;text-align:right}
+button{font:inherit;min-height:56px;padding:10px 26px;border-radius:12px;border:2px solid #0b5cad;background:#0b5cad;color:#fff;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:#0b5cad}
+.muted{color:#58606d;font-size:.9rem}
+#dist{font:700 3.2rem/1 system-ui;margin:.2em 0}
+#stage{min-height:300px;display:grid;place-items:center;background:#fff;border:1px solid #d9dde3;border-radius:14px;margin:12px 0}
+#stage img{image-rendering:pixelated}
+.res{border:3px solid;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:right}
+.res.ok{background:#e4f4ea;border-color:#14683a;color:#14683a}.res.refer{background:#fbe9e7;border-color:#a4231b;color:#a4231b}.res.unsure{background:#fff3d6;border-color:#7a4f00;color:#7a4f00}
+.res p{margin:.2em 0 0;color:#14181f}
+.bar{height:12px;background:#e3e7ee;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#0b5cad;transition:width .3s}
+#pv{position:fixed;bottom:12px;inset-inline-start:12px;width:140px;border-radius:10px;border:2px solid #d9dde3;transform:scaleX(-1);display:none}
+details{text-align:right;margin:12px 0}summary{cursor:pointer;color:#0b5cad;font-weight:600}
+input[type=number]{width:6rem;font-size:1rem;padding:.3rem}
+</style></head><body><main>
+<h2>تقدير قصر النظر</h2>
+<div class="card" id="intro">
+ <p style="margin:0 0 8px"><b>كيف يعمل:</b> الكاميرا تقيس بُعدك عن الشاشة تلقائياً. اخلع نظارتك وانظر إلى الحلقة، ثم <b>ابتعد ببطء</b> حتى يبدأ الغموض فتوقف وانتظر ثانيتين. يتكرر ذلك ست مرات بأحجام مختلفة.</p>
+ <p class="muted" style="margin:0">لا فيديو يغادر جهازك. الاختبار لكلتا العينين معاً، ويعكس العين الأفضل.</p>
+ <div style="margin-top:12px"><button id="start">تشغيل الكاميرا والبدء</button></div><div id="msg" class="muted" style="margin-top:8px"></div>
+</div>
+<div id="run" hidden>
+ <div class="muted">المسافة الحالية</div><div id="dist">—</div><div class="muted" id="dnote"></div>
+ <div class="bar" style="margin-top:10px"><i id="pb"></i></div><div class="muted" id="step"></div>
+ <div id="stage"><img id="im" alt="حلقة اختبار"></div>
+ <div id="hint" style="font-weight:600"></div>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="sec" id="mark">سجّل الآن</button><button class="sec" id="redo">أعد هذه المحاولة</button></div>
+</div>
+<div id="out"></div>
+<details><summary>إعدادات متقدمة (اختيارية)</summary>
+ <div class="card"><b>حجم الشاشة:</b> يُفترض أن بكسل المتصفح ≈ 0.26 ملم (خطأ نحو 10% غالباً). لتحسينه ضع بطاقة بنكية على الشاشة وطابق المستطيل بالسهمين ← →.
+  <div id="card" style="height:54px;border:2px solid #000;background:#e8e8e8;margin:10px auto;border-radius:6px"></div><button class="sec" id="savecard">اعتمد هذا الحجم</button> <span class="muted" id="cs"></span>
+  <hr><b>زاوية الكاميرا:</b> تُفترض 70 درجة (خطأ نحو 10% في المسافة). لتحسينها قف على مسافة تعرفها (بشريط مرة واحدة) واكتبها:
+  <input id="calcm" type="number" min="30" max="150" placeholder="سم"> <button class="sec" id="calbtn">عاير الكاميرا</button> <span class="muted" id="cal"></span></div>
+</details>
+<p class="muted">تقدير أولي مساعد، ولا يغني عن فحص النظر لدى الطبيب.</p>
+<video id="pv" playsinline muted></video>
+<script type="module">
+const $=id=>document.getElementById(id),dpr=()=>window.devicePixelRatio||1,SIZES=[1.5,3,6,6,3,1.5],OR=["right","down","left","up"];
+let ppm=+(localStorage.getItem("fp_ppm")||0)||dpr()*96/25.4, fpx=+(localStorage.getItem("fp_f")||0)||null;
+let cardW=324; const card=()=>{$("card").style.width=cardW+"px"};card();
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(!$("run").hidden&&e.code==="Space"){e.preventDefault();mark()}else if($("run").hidden){if(e.key==="ArrowRight"){cardW++;card()}if(e.key==="ArrowLeft"){cardW--;card()}}});
+$("savecard").onclick=()=>{ppm=cardW*dpr()/85.6;localStorage.setItem("fp_ppm",ppm);$("cs").textContent="تم الحفظ: "+ppm.toFixed(2)+" بكسل/ملم"};
+const buf=[];let lastD=null,hist=[],trial=0,t0Dist=null,res=[],captured=false,waitingBack=false,imgW=1280;
+const api=async(p,b)=>(await fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})).json();
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
+let lm,video=$("pv");
+$("start").onclick=async()=>{
+ $("msg").textContent="جارٍ تشغيل الكاميرا وتحميل نموذج الوجه…";
+ try{
+  const mp=await import("/vendor/mediapipe/vision_bundle.mjs");
+  const fs=await mp.FilesetResolver.forVisionTasks("/vendor/mediapipe/wasm");
+  const mk=d=>mp.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"/vendor/mediapipe/face_landmarker.task",delegate:d},runningMode:"VIDEO",numFaces:1});
+  try{lm=await mk("GPU")}catch(e){lm=await mk("CPU")}
+  video.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:"user"},audio:false});
+  await video.play();video.style.display="block";imgW=video.videoWidth;
+ }catch(e){$("msg").textContent="تعذّر التشغيل: "+(e.message||e)+" · إن لم تُنزَّل المكتبة بعد فشغّل مرة واحدة: python -m tools.fetch_mediapipe";return}
+ $("intro").hidden=true;$("run").hidden=false;loop();poll();next(true)};
+function irisPx(f){const W=video.videoWidth,H=video.videoHeight,d=(a,b)=>Math.hypot((f[a].x-f[b].x)*W,(f[a].y-f[b].y)*H);const l=d(469,471),r=d(474,476);if(!(l>0&&r>0))return null;if(Math.abs(l-r)/Math.max(l,r)>0.3)return null;return (l+r)/2}
+function loop(){const t=performance.now();try{const r=lm.detectForVideo(video,t);const f=r.faceLandmarks&&r.faceLandmarks[0];const p=f?irisPx(f):null;if(p){buf.push(p);if(buf.length>9)buf.shift()}else if(buf.length)buf.shift()}catch(e){}setTimeout(loop,80)}
+async function poll(){if(buf.length>=5){const r=await api("/api/distance",{iris_px:buf,image_w:imgW,f_px:fpx});if(r.ok){lastD=r.distance_mm/10;hist.push([performance.now(),lastD]);hist=hist.filter(x=>performance.now()-x[0]<2600);$("dist").textContent=Math.round(lastD)+" سم";$("dnote").textContent="±"+Math.round(r.rel_unc*100)+"%"+(r.calibrated?" (معايَرة)":"");tick()}else{lastD=null;$("dist").textContent="—";$("dnote").textContent=r.reason||""}}else{lastD=null;$("dist").textContent="—";$("dnote").textContent="ضع وجهك أمام الكاميرا"}setTimeout(poll,250)}
+function next(first){if(trial>=SIZES.length)return finish();captured=false;waitingBack=!first&&true;t0Dist=null;
+ $("pb").style.width=(100*trial/SIZES.length)+"%";$("step").textContent=`المحاولة ${trial+1} من ${SIZES.length}`;
+ const im=$("im");im.src=`/farpoint.png?px_per_mm=${ppm.toFixed(3)}&stroke_mm=${SIZES[trial]}&o=${OR[Math.floor(Math.random()*4)]}&t=${Date.now()}`;im.onload=()=>{im.style.width=(im.naturalWidth/dpr())+"px"};
+ $("hint").textContent=waitingBack?"اقترب من الشاشة لتبدأ المحاولة التالية":"ابتعد ببطء حتى يبدأ الغموض، ثم توقف ثانيتين"}
+function stable(){const h=hist.filter(x=>performance.now()-x[0]<2000);if(h.length<7)return null;const v=h.map(x=>x[1]),m=med(v);return (Math.max(...v)-Math.min(...v))/m<0.05?m:null}
+function tick(){if(captured||trial>=SIZES.length||lastD==null)return;
+ if(waitingBack){if(lastD<(res.length?res[res.length-1]*0.8:1e9)||lastD<45){waitingBack=false;$("hint").textContent="ابتعد ببطء حتى يبدأ الغموض، ثم توقف ثانيتين"}return}
+ if(t0Dist==null){t0Dist=lastD;return}
+ const m=stable();if(m&&m>t0Dist*1.12)capture(m)}
+function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();setTimeout(()=>o.stop(),150)}catch(e){}}
+function capture(d){captured=true;res.push(d);beep();$("hint").textContent=`سُجّل: ${Math.round(d)} سم ✓`;trial++;setTimeout(()=>next(false),1200)}
+function mark(){if(lastD!=null&&!captured)capture(lastD)}
+$("mark").onclick=mark;$("redo").onclick=()=>{if(captured)return;t0Dist=null;hist=[]};
+$("calbtn").onclick=async()=>{const v=+$("calcm").value;if(!v||buf.length<5){$("cal").textContent="ضع وجهك أمام الكاميرا ثم أعد";return}const r=await api("/api/distance",{iris_px:buf,image_w:imgW,calibrate_mm:v*10});fpx=r.f_px;localStorage.setItem("fp_f",fpx);$("cal").textContent="تمت المعايرة"};
+async function finish(){$("pb").style.width="100%";$("hint").textContent="";$("stage").hidden=true;$("mark").hidden=true;$("redo").hidden=true;$("step").textContent="اكتملت المحاولات";
+ const r=await api("/api/farpoint",{OD:{sizes_mm:SIZES,dist_cm:res.map(x=>Math.round(x))}});const x=r.OD,S=x.summary;
+ const PAT=new URLSearchParams(location.search).get("patient");
+ if(PAT){try{await fetch("/api/p/screen-tests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({patient_id:PAT,kind:"farpoint",summary:{overall:S,items:[]},detail:{far_point:x.far_point_m,distances_cm:res.map(v=>Math.round(v)),class:x.class}})})}catch(e){}}
+ $("out").innerHTML=`<div class="res ${S.level}"><b>${S.title}</b><p>${S.message}</p></div>`+(x.ok?`<div class="muted">النقطة البعيدة المقدّرة: ${(x.far_point_m*100).toFixed(0)} سم · المسافات المسجلة: ${res.map(v=>Math.round(v)).join("، ")} سم</div>`:`<div class="muted">${x.reason||""}</div>`)+`<div style="margin-top:12px"><button onclick="location.reload()">اختبار جديد</button></div>`}
+</script></main></body></html>

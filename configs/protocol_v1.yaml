@@ -1,0 +1,8 @@
+# مقترح، يُثبَّت بعد المرحلة 0
+version: protocol_v1
+camera: {lens: rear_tele_if_available, width: 3840, height: 2160, fps: 60, codec: HEVC, min_bitrate_mbps: 80}
+lock: {settle_s: 2, exposure_ms: 4, iso_max: 400, focus: locked, awb: locked, hdr: "off", digital_stabilization: "off", beauty: "off", noise_reduction: "off", ois: device_default}
+quality: {min_sharpness: 50.0, max_clipped_fraction: 0.02, min_mean_luma: 40.0, max_mean_luma: 215.0, redo_if_good_fraction_below: 0.8}   # مبدئي، يُعاير ببوابة الفلتر
+geometry: {distance_cm: 40, scene_width_cm_max: 18, min_px_per_mm: 20, calibration_sticker_mm: 10.0}
+steps_enabled: [static_target]   # المرحلة 0 فقط
+steps: {static_target: {duration_s: 60, instruction_ar: "ثبّت الهاتف ولا تلمسه. تسجيل 60 ثانية."}}

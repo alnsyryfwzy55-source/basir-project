@@ -1,0 +1,159 @@
+{
+ "thr_pd": 8,
+ "assumptions": {
+  "mu_kappa": 3.5,
+  "sd_inter": 1.0,
+  "sd_ratio": 0.2,
+  "sd_v": 3.0,
+  "sd_c": 2.0
+ },
+ "note": "اصطناعي E1؛ نظر بعيد وكابا وهيرشبرغ بافتراضات bench/tropia_nuisance.py",
+ "current_rule": {
+  "healthy": {
+   "normal": 0.19833333333333333,
+   "refer": 0.05466666666666667,
+   "inconclusive": 0.747
+  },
+  "tropia_6PD": {
+   "normal": 0.15466666666666667,
+   "refer": 0.122,
+   "inconclusive": 0.7233333333333334
+  },
+  "tropia_8PD": {
+   "normal": 0.11133333333333334,
+   "refer": 0.17733333333333334,
+   "inconclusive": 0.7113333333333334
+  },
+  "tropia_10PD": {
+   "normal": 0.06333333333333334,
+   "refer": 0.2793333333333333,
+   "inconclusive": 0.6573333333333333
+  },
+  "tropia_15PD": {
+   "normal": 0.029333333333333333,
+   "refer": 0.52,
+   "inconclusive": 0.45066666666666666
+  },
+  "tropia_20PD": {
+   "normal": 0.0033333333333333335,
+   "refer": 0.764,
+   "inconclusive": 0.23266666666666666
+  },
+  "tropia_30PD": {
+   "normal": 0.0,
+   "refer": 0.968,
+   "inconclusive": 0.032
+  }
+ },
+ "operating_point_margin_1.0": {
+  "healthy": {
+   "normal": 0.661,
+   "refer": 0.23,
+   "inconclusive": 0.109
+  },
+  "tropia_6PD": {
+   "normal": 0.535,
+   "refer": 0.347,
+   "inconclusive": 0.118
+  },
+  "tropia_8PD": {
+   "normal": 0.437,
+   "refer": 0.441,
+   "inconclusive": 0.122
+  },
+  "tropia_10PD": {
+   "normal": 0.325,
+   "refer": 0.565,
+   "inconclusive": 0.111
+  },
+  "tropia_15PD": {
+   "normal": 0.13,
+   "refer": 0.802,
+   "inconclusive": 0.068
+  },
+  "tropia_20PD": {
+   "normal": 0.032,
+   "refer": 0.936,
+   "inconclusive": 0.032
+  },
+  "tropia_30PD": {
+   "normal": 0.001,
+   "refer": 0.996,
+   "inconclusive": 0.003
+  }
+ },
+ "operating_point_margin_2.0": {
+  "healthy": {
+   "normal": 0.592,
+   "refer": 0.185,
+   "inconclusive": 0.223
+  },
+  "tropia_6PD": {
+   "normal": 0.465,
+   "refer": 0.285,
+   "inconclusive": 0.251
+  },
+  "tropia_8PD": {
+   "normal": 0.384,
+   "refer": 0.385,
+   "inconclusive": 0.231
+  },
+  "tropia_10PD": {
+   "normal": 0.265,
+   "refer": 0.513,
+   "inconclusive": 0.222
+  },
+  "tropia_15PD": {
+   "normal": 0.099,
+   "refer": 0.762,
+   "inconclusive": 0.139
+  },
+  "tropia_20PD": {
+   "normal": 0.021,
+   "refer": 0.917,
+   "inconclusive": 0.061
+  },
+  "tropia_30PD": {
+   "normal": 0.001,
+   "refer": 0.994,
+   "inconclusive": 0.005
+  }
+ },
+ "operating_point_margin_3.0": {
+  "healthy": {
+   "normal": 0.507,
+   "refer": 0.148,
+   "inconclusive": 0.344
+  },
+  "tropia_6PD": {
+   "normal": 0.385,
+   "refer": 0.237,
+   "inconclusive": 0.379
+  },
+  "tropia_8PD": {
+   "normal": 0.32,
+   "refer": 0.335,
+   "inconclusive": 0.345
+  },
+  "tropia_10PD": {
+   "normal": 0.203,
+   "refer": 0.451,
+   "inconclusive": 0.346
+  },
+  "tropia_15PD": {
+   "normal": 0.078,
+   "refer": 0.715,
+   "inconclusive": 0.207
+  },
+  "tropia_20PD": {
+   "normal": 0.017,
+   "refer": 0.891,
+   "inconclusive": 0.092
+  },
+  "tropia_30PD": {
+   "normal": 0.0,
+   "refer": 0.994,
+   "inconclusive": 0.006
+  }
+ }
+}

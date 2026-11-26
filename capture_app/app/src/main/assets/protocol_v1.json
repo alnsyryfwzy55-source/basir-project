@@ -1,0 +1,45 @@
+{
+  "camera": {
+    "codec": "HEVC",
+    "fps": 60,
+    "height": 2160,
+    "lens": "rear_tele_if_available",
+    "min_bitrate_mbps": 80,
+    "width": 3840
+  },
+  "geometry": {
+    "calibration_sticker_mm": 10.0,
+    "distance_cm": 40,
+    "min_px_per_mm": 20,
+    "scene_width_cm_max": 18
+  },
+  "lock": {
+    "awb": "locked",
+    "beauty": "off",
+    "digital_stabilization": "off",
+    "exposure_ms": 4,
+    "focus": "locked",
+    "hdr": "off",
+    "iso_max": 400,
+    "noise_reduction": "off",
+    "ois": "device_default",
+    "settle_s": 2
+  },
+  "quality": {
+    "max_clipped_fraction": 0.02,
+    "max_mean_luma": 215.0,
+    "min_mean_luma": 40.0,
+    "min_sharpness": 50.0,
+    "redo_if_good_fraction_below": 0.8
+  },
+  "steps": {
+    "static_target": {
+      "duration_s": 60,
+      "instruction_ar": "ثبّت الهاتف ولا تلمسه. تسجيل 60 ثانية."
+    }
+  },
+  "steps_enabled": [
+    "static_target"
+  ],
+  "version": "protocol_v1"
+}

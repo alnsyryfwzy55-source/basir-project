@@ -1,0 +1,91 @@
+{
+ "n_per_condition": 80,
+ "thresholds": {
+  "unsure_index": 7.0,
+  "refer_index": 9.5,
+  "unsure_asymmetry": 2.5,
+  "refer_asymmetry": 3.5,
+  "min_sclera_px": 2500,
+  "halo_iris_radii": 1.08
+ },
+ "healthy_white_balance": {
+  "±0%": {
+   "normal": 1.0,
+   "inconclusive": 0.0,
+   "refer": 0.0
+  },
+  "±3%": {
+   "normal": 1.0,
+   "inconclusive": 0.0,
+   "refer": 0.0
+  },
+  "±5%": {
+   "normal": 1.0,
+   "inconclusive": 0.0,
+   "refer": 0.0
+  },
+  "±8%": {
+   "normal": 0.95,
+   "inconclusive": 0.05,
+   "refer": 0.0
+  }
+ },
+ "bilateral": {
+  "s=0.15": {
+   "normal": 0.963,
+   "inconclusive": 0.037,
+   "refer": 0.0
+  },
+  "s=0.3": {
+   "normal": 0.8,
+   "inconclusive": 0.2,
+   "refer": 0.0
+  },
+  "s=0.5": {
+   "normal": 0.362,
+   "inconclusive": 0.6,
+   "refer": 0.037
+  },
+  "s=0.75": {
+   "normal": 0.075,
+   "inconclusive": 0.438,
+   "refer": 0.487
+  },
+  "s=1.0": {
+   "normal": 0.0,
+   "inconclusive": 0.2,
+   "refer": 0.8
+  }
+ },
+ "unilateral": {
+  "s=0.15": {
+   "normal": 0.975,
+   "inconclusive": 0.025,
+   "refer": 0.0
+  },
+  "s=0.3": {
+   "normal": 0.812,
+   "inconclusive": 0.188,
+   "refer": 0.0
+  },
+  "s=0.5": {
+   "normal": 0.075,
+   "inconclusive": 0.65,
+   "refer": 0.275
+  },
+  "s=0.75": {
+   "normal": 0.0,
+   "inconclusive": 0.013,
+   "refer": 0.988
+  },
+  "s=1.0": {
+   "normal": 0.0,
+   "inconclusive": 0.0,
+   "refer": 1.0
+  }
+ },
+ "healthy_index_range": [
+  3.69,
+  4.51
+ ]
+}

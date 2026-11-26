@@ -1,0 +1,40 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.890 595.276] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 894 >>
+stream
+0 g
+371.3386 325.9843 m 371.3386 333.8119 364.9930 340.1575 357.1654 340.1575 c 349.3377 340.1575 342.9921 333.8119 342.9921 325.9843 c 342.9921 318.1566 349.3377 311.8110 357.1654 311.8110 c 364.9930 311.8110 371.3386 318.1566 371.3386 325.9843 c f
+498.8976 325.9843 m 498.8976 333.8119 492.5521 340.1575 484.7244 340.1575 c 476.8968 340.1575 470.5512 333.8119 470.5512 325.9843 c 470.5512 318.1566 476.8968 311.8110 484.7244 311.8110 c 492.5521 311.8110 498.8976 318.1566 498.8976 325.9843 c f
+0 G 0.3 w
+279.2126 113.3858 m 562.6772 113.3858 l S
+279.2126 104.8819 m 279.2126 121.8898 l S
+562.6772 104.8819 m 562.6772 121.8898 l S
+BT /F1 9 Tf 279.213 85.039 Td (Verify: this bar must measure exactly 100 mm. Print at 100% / Actual size. No scaling.) Tj ET
+BT /F1 9 Tf 279.213 68.031 Td (Two black discs: diameter 10 mm, centre-to-centre 45.0 mm. Matte paper. Fix flat on a rigid board.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000249 00000 n 
+0000001193 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1263
+%%EOF

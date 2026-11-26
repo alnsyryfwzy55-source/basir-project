@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+app_data/
+va_sessions/
+dist/
+*.apk
+*.mp4
+*.mov
+# Android
+capture_app/.gradle/
+capture_app/build/
+capture_app/app/build/
+capture_app/local.properties
+capture_app/app/src/main/assets/face_landmarker.task
+basira_app/.gradle/
+basira_app/build/
+basira_app/app/build/
+basira_app/app/src/main/assets/basira_root/
+basira_app/app/src/main/assets/vendor_seed/
+basira_app/local.properties

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص العيون</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#14181f;--mut:#58606d;--card:#fff;--line:#d9dde3;--pri:#0b5cad;--pri-fg:#fff;
+--ok:#14683a;--ok-bg:#e4f4ea;--refer:#a4231b;--refer-bg:#fbe9e7;--unsure:#7a4f00;--unsure-bg:#fff3d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{background:#0f1b2d;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.25rem;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:20px 16px 90px}
+h2{font-size:1.4rem;margin:.2em 0 .6em}
+.grid{display:grid;gap:14px}
+.big{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:16px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;text-align:right;cursor:pointer}
+.big:hover,.big:focus-visible{border-color:var(--pri);outline:3px solid #9cc4ee}
+.big.pri{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
+.big .ic{font-size:2rem;line-height:1}
+.big b{display:block;font-size:1.2rem}
+.big small{color:inherit;opacity:.85;font-size:.9rem}
+.btn{min-height:56px;padding:12px 24px;border-radius:12px;border:2px solid var(--pri);background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--pri)}
+.btn.danger{border-color:var(--refer);color:var(--refer);background:#fff}
+.btn:focus-visible{outline:3px solid #9cc4ee}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:12px 0}
+.tips li{margin:10px 0;list-style:none}
+.tips li::before{content:"✔ ";color:var(--ok);font-weight:700}
+.bar{height:22px;background:#e3e7ee;border-radius:11px;overflow:hidden;margin:18px 0 8px}
+.bar>i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.muted{color:var(--mut);font-size:.9rem}
+.result{border-radius:18px;padding:22px 22px;border:3px solid;display:flex;gap:18px;align-items:flex-start}
+.result .ic{font-size:2.6rem;line-height:1}
+.result h2{margin:0 0 .2em;font-size:1.6rem}
+.result.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.result.refer{background:var(--refer-bg);border-color:var(--refer);color:var(--refer)}
+.result.unsure{background:var(--unsure-bg);border-color:var(--unsure);color:var(--unsure)}
+.result p{margin:0;color:var(--fg)}
+.item{background:var(--card);border:1px solid var(--line);border-inline-start:8px solid;border-radius:12px;padding:12px 16px;margin:12px 0}
+.item.ok{border-inline-start-color:var(--ok)}.item.refer{border-inline-start-color:var(--refer)}.item.unsure{border-inline-start-color:var(--unsure)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item b{font-size:1.1rem}
+.tag{font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.refer{background:var(--refer-bg);color:var(--refer)}.tag.unsure{background:var(--unsure-bg);color:var(--unsure)}
+.val{font-size:1.15rem;font-weight:700;direction:rtl}
+.note{background:var(--unsure-bg);color:var(--unsure);border-radius:10px;padding:10px 14px;margin:10px 0}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0}
+details{margin:14px 0}
+summary{cursor:pointer;color:var(--pri);font-weight:600}
+pre{white-space:pre-wrap;direction:ltr;text-align:left;background:#eef0f4;border-radius:8px;padding:10px;font-size:.8rem}
+.foot{position:fixed;bottom:0;inset-inline:0;background:#0f1b2d;color:#e8ecf3;text-align:center;font-size:.85rem;padding:8px}
+.hist{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0;cursor:pointer}
+label.chk{display:flex;align-items:center;gap:10px;margin:14px 0}
+input[type=checkbox]{width:24px;height:24px}
+[hidden]{display:none!important}
+@media print{header,.foot,.row,.noprint{display:none!important}body{background:#fff}}
+</style></head>
+<body>
+<header><h1 id="home" tabindex="0">فحص العيون</h1><span id="lan" class="muted" style="color:#c8d3e6"></span></header>
+<main id="m"></main>
+<div class="foot">نموذج بحثي لفحص مبدئي · ليس تشخيصاً ولا يغني عن الطبيب</div>
+<input id="fcam" type="file" accept="image/*" capture="environment" hidden>
+<input id="fpic" type="file" accept="image/*" hidden>
+<input id="vcam" type="file" accept="video/*" capture="environment" hidden>
+<input id="vpic" type="file" accept="video/*" hidden>
+<script>
+const $=id=>document.getElementById(id),M=$("m");
+const ICON={ok:"✓",refer:"!",unsure:"?"},TAG={ok:"طبيعي",refer:"يستحق الفحص",unsure:"غير حاسم"};
+let poll=null,cur=null,opts={sticker:false,fast:true};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function stop(){if(poll){clearInterval(poll);poll=null}}
+function home(){stop();location.hash="";
+ M.innerHTML=`<h2>ماذا تريد أن تفحص؟</h2><div class="grid">
+ <button class="big pri" onclick="photo()"><span class="ic">📷</span><span><b>فحص بالصورة</b><small>الجفون وانحراف العينين وحجم الحدقتين</small></span></button>
+ <button class="big" onclick="video()"><span class="ic">🎬</span><span><b>فحص بالفيديو</b><small>يشمل التغطية والرأرأة واتجاهات النظر</small></span></button>
+ <button class="big" onclick="location.href='/va'"><span class="ic">🔠</span><span><b>اختبار حدة البصر</b><small>على الشاشة، لكل عين، مع اختبار الثقب</small></span></button>
+ <button class="big" onclick="location.href='/farpoint'"><span class="ic">📏</span><span><b>تقدير قصر النظر</b><small>بالكاميرا، دون شريط قياس (تجريبي)</small></span></button></div>
+ <div id="recent"></div>`;
+ fetch("/api/recent").then(r=>r.json()).then(a=>{if(!a.length)return;$("recent").innerHTML="<h2 style='margin-top:1.4em'>النتائج السابقة</h2>"+a.map(x=>`<div class="hist" onclick="show('${x.id}')"><span>${x.kind==="photo"?"📷":"🎬"} ${new Date(x.created*1000).toLocaleString("ar")}</span><span class="tag ${x.level}">${esc(x.title)}</span></div>`).join("")});
+ fetch("/api/info").then(r=>r.json()).then(i=>{$("lan").textContent=i.lan_url?"من الهاتف: "+i.lan_url:""})}
+function photo(){stop();M.innerHTML=`<h2>فحص بالصورة</h2>
+ <ul class="tips"><li>شغّل الفلاش وقرّب الهاتف حتى تملأ العينان الشاشة</li><li>انظر مباشرة إلى عدسة الكاميرا</li><li>افتح العينين وارفع الرأس باستقامة</li></ul>
+ <label class="chk"><input id="st" type="checkbox"> الصورة تحوي دائرة معايرة قطرها 10 ملم</label>
+ <div class="row"><button class="btn" onclick="$('fcam').click()">📷 التقط صورة</button><button class="btn sec" onclick="$('fpic').click()">اختر صورة من الجهاز</button><button class="btn sec" onclick="home()">رجوع</button></div>`}
+function video(){stop();M.innerHTML=`<h2>فحص بالفيديو</h2>
+ <ul class="tips"><li>فيديو واحد متصل بالفلاش، ونظرة أمامية 10 ثوانٍ في البداية</li><li>ثم غطِّ كل عين بالتناوب بغطاء معتم (3 ثوانٍ لكل مرة)</li><li>ثبّت الهاتف وانظر إلى العدسة طوال الوقت</li></ul>
+ <label class="chk"><input id="fast" type="checkbox" checked> تحليل سريع (موصى به)</label>
+ <div class="row"><button class="btn" onclick="$('vcam').click()">🎬 صوّر فيديو</button><button class="btn sec" onclick="$('vpic').click()">اختر فيديو من الجهاز</button><button class="btn sec" onclick="home()">رجوع</button></div>`}
+function send(kind,file){
+ if(!file)return;
+ const q=new URLSearchParams({kind});
+ if(kind==="photo"&&$("st")&&$("st").checked)q.set("sticker","10");
+ if(kind==="video"&&$("fast")&&!$("fast").checked)q.set("fast","0");
+ M.innerHTML=`<h2>${kind==="photo"?"جارٍ رفع الصورة":"جارٍ رفع الفيديو"}</h2><div class="bar"><i id="pb"></i></div><div class="muted" id="pt">0%</div><div class="row"><button class="btn sec" id="cancel">إلغاء</button></div>`;
+ const x=new XMLHttpRequest();x.open("POST","/api/upload?"+q);x.setRequestHeader("X-Filename",file.name||"");
+ x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(100*e.loaded/e.total);$("pb").style.width=p+"%";$("pt").textContent=p+"%"}};
+ x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&r.id){wait(r.id)}else fail("تعذّر رفع الملف. أعد المحاولة.")};
+ x.onerror=()=>fail("انقطع الاتصال بالخادم.");
+ $("cancel").onclick=()=>{x.abort();home()};x.send(file)}
+function wait(id){cur=id;location.hash="#/job/"+id;
+ M.innerHTML=`<h2>جارٍ التحليل…</h2><div class="bar"><i id="pb"></i></div><div class="muted" id="pt">يرجى الانتظار</div>`;
+ stop();poll=setInterval(async()=>{const j=await (await fetch("/api/job/"+id)).json();
+  if(j.status==="done"){stop();render(j)}else if(j.status==="error"){stop();fail(j.error)}
+  else{const p=Math.round((j.progress||0)*100);if($("pb")){$("pb").style.width=p+"%";$("pt").textContent=p+"%"+(j.eta_s?" · باقٍ نحو "+Math.max(1,Math.round(j.eta_s/60))+" دقيقة":"")}}},700)}
+function fail(msg){stop();M.innerHTML=`<div class="result unsure"><span class="ic">?</span><div><h2>تعذّر إكمال الفحص</h2><p>${esc(msg)}</p></div></div><div class="row"><button class="btn" onclick="home()">فحص جديد</button></div>`}
+async function show(id){const j=await (await fetch("/api/job/"+id)).json();if(j&&j.status==="done"){cur=id;location.hash="#/job/"+id;render(j)}else home()}
+function render(j){const o=j.overall;
+ let h=`<div class="result ${o.level}" role="status"><span class="ic" aria-hidden="true">${ICON[o.level]}</span><div><h2>${esc(o.title)}</h2><p>${esc(o.message)}</p></div></div>`;
+ (j.notes||[]).forEach(n=>h+=`<div class="note">${esc(n)}</div>`);
+ if(j.files&&j.files.overlay)h+=`<img class="shot" alt="الصورة مع القياسات" src="/files/${j.id}/overlay.jpg">`;
+ (j.items||[]).forEach(i=>h+=`<div class="item ${i.level}"><div class="top"><b>${esc(i.title)}</b><span class="tag ${i.level}">${ICON[i.level]} ${TAG[i.level]}</span></div>${i.value?`<div class="val">${esc(i.value)}</div>`:""}<div>${esc(i.message)}</div></div>`);
+ h+=`<details class="noprint"><summary>تفاصيل تقنية</summary><pre>${esc(JSON.stringify((j.items||[]).map(i=>({test:i.key,...i.details})),null,1))}</pre></details>`;
+ h+=`<div class="row"><button class="btn" onclick="home()">فحص جديد</button><button class="btn sec" onclick="window.print()">🖨 طباعة النتيجة</button><button class="btn danger" onclick="del('${j.id}')">حذف البيانات</button></div>`;
+ M.innerHTML=h;window.scrollTo(0,0)}
+async function del(id){if(!confirm("سيُحذف هذا الفحص وصورته نهائياً. متابعة؟"))return;await fetch("/api/delete/"+id,{method:"POST",body:"{}"});home()}
+$("home").onclick=home;$("home").onkeydown=e=>{if(e.key==="Enter")home()};
+["fcam","fpic"].forEach(i=>$(i).onchange=e=>{send("photo",e.target.files[0]);e.target.value=""});
+["vcam","vpic"].forEach(i=>$(i).onchange=e=>{send("video",e.target.files[0]);e.target.value=""});
+const mm=location.hash.match(/#\/job\/([0-9a-f]{12})/);if(mm)show(mm[1]);else home();
+</script></body></html>

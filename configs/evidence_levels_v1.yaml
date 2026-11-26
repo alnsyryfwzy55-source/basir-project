@@ -1,0 +1,65 @@
+# مستوى الدليل لكل فحص وعتبات اتساق القياس بين صور الجلسة (مسودة DRAFT، قاعدة 7). التغيير يرفع الإصدار.
+# مستويات الدليل (تُشتق من الأدلة المسجَّلة فقط، لا من الطموح):
+#   screening  = أداة فحص مساعد معروفة سريرياً (شبكة أمسلر، لوحات الألوان) ومنطقها مختبَر بالمحاكاة
+#   estimate   = تقدير مقيس بنموذج مدرَّب/هندسي، تحقق جزئي على بيانات عامة أو محاكاة
+#   indicative = مؤشر أولي: معايرة اصطناعية فقط
+version: evidence_levels_v1
+status: DRAFT
+levels:
+  screening: {label_ar: "فحص مساعد", rank: 3}
+  estimate: {label_ar: "قياس تقديري", rank: 2}
+  indicative: {label_ar: "مؤشر أولي", rank: 1}
+modules:
+  ptosis:
+    level: estimate
+    basis: "MRD1 على أقنعة يدوية عامة (n=672): انحياز −0.03 ملم، SD 0.47 ملم، 91.7% ضمن 1 ملم؛ كشف ≤2 ملم: حساسية 37.5% ونوعية 97.7%"
+    source: reports/ptosis_e2_after_fix.md
+    next: "40 شخصاً (15 تدلياً) بمسطرة من فاحصين (بوابة المرحلة 2)"
+  lidheight:
+    level: indicative
+    basis: "تغطية الجفن للقزحية: عتبات داخلية مسودة، محاكاة فقط"
+    source: docs/adr/ADR-38.md
+    next: "صور سريرية وتجميد عتبة الطبيب"
+  tropia:
+    level: indicative
+    basis: "قاعدة ADR-26 بمعايرة اصطناعية (إنذار كاذب 5% في المحاكاة)، وعدم يقين الصورة الواحدة ±7 درجات منشور تقريباً"
+    source: docs/adr/ADR-26.md
+    next: "النموذج الميكانيكي ومعامل هيرشبرغ المعايَر (بوابة المرحلة 3)"
+  redness:
+    level: indicative
+    basis: "مؤشر ORI معايَر بمحاكاة تغير توازن الأبيض واحمرار اصطناعي؛ المقارنة بين العينين أوثق من القيمة المطلقة"
+    source: reports/anterior_calibration.json
+    next: "صور سريرية مصنّفة بسلّم احمرار"
+  anisocoria:
+    level: indicative
+    basis: "قطر الحدقة من القناة الحمراء؛ حافة الحدقة على أشعة تحت حمراء: IoU 0.83، انحياز قطر +11.7%"
+    source: reports/pupil_e2_ir_dataset.md
+    next: "دوائر مطبوعة معروفة القطر"
+  va:
+    level: estimate
+    basis: "حدة البصر بلانداولت: محاكاة؛ خطأ مسافة 10% ≈ 0.05 logMAR"
+    source: reports/va_simulation.json
+    next: "تجربة على أشخاص مقابل لوحة ETDRS (±0.15 logMAR)"
+  farpoint:
+    level: indicative
+    basis: "قصر النظر بالنقطة البعيدة: محاكاة فقط"
+    source: reports/va_simulation.json
+    next: "تجربة صاحب المشروع على نفسه ثم مقارنة بالانكسار"
+  color:
+    level: screening
+    basis: "لوحات كاذبة اللون مولَّدة ومتحقق منها بمحاكاة عمى الأحمر والأخضر (Machado 2009) ومراقب مثالي بضجيج"
+    source: docs/adr/ADR-38.md
+    next: "مقارنة بألواح إيشيهارا (كابا ≥ 0.80)"
+  amsler:
+    level: screening
+    basis: "شبكة أمسلر القياسية بالحجم الحقيقي لخلاياها (5 ملم عند 30 سم)"
+    source: docs/adr/ADR-38.md
+    next: "دراسة قبول المستخدم"
+# اتساق القياس بين صور الجلسة الصالحة: الانحراف المعياري للقيمة نفسها عبر الصور (حدّاً العالي والمتوسط؛ فوق المتوسط = منخفض).
+# أرقام استكشافية بلا مصدر منشور (DRAFT): تقيس تكرار الالتقاط داخل الجلسة لا الدقة.
+consistency:
+  min_shots: 3
+  ptosis: {key: mrd1, unit_ar: "ملم", high_sd: 0.35, medium_sd: 0.70}
+  lidheight: {key: cover, unit_ar: "ملم", high_sd: 0.35, medium_sd: 0.70}
+  tropia: {key: h_pd, unit_ar: "درجة منشور", high_sd: 2.0, medium_sd: 4.0}
+  redness: {key: redness, unit_ar: "وحدة مؤشر", high_sd: 0.8, medium_sd: 1.6}

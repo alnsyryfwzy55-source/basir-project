@@ -1,0 +1,86 @@
+requirement,test,risk,stage
+FR-03,tests/unit/test_fr03_session_schema.py,unlocked camera / bad manifest,0
+FR-04,tests/unit/test_fr04_fr06_frame_quality.py,poor capture,0
+FR-06,tests/unit/test_fr04_fr06_frame_quality.py,bad frames in measurement,0
+FR-07,tests/unit/test_fr07_sticker.py,wrong px/mm scale,0
+NFR-01,tests/unit/test_stage0_noise_floor.py,measurement below noise floor,0
+FR-02,tests/unit/test_fr02_fr03_capture_gate.py,exposure/focus/WB drift during session,0
+FR-03,tests/unit/test_fr02_fr03_capture_gate.py,lost frames or frame-log mismatch,0
+FR-01,tests/unit/test_fr01_protocol_asset_sync.py,app protocol drifts from configs,0
+FR-05,tests/unit/test_fr05_package.py,session data leaked or tampered in transit/storage,0
+FR-20,tests/unit/test_fr20_audit_log.py,audit trail edited or deleted,0
+NFR-01,tests/unit/test_stage0_gates.py,gate judged by mean instead of CI bound / too-small sample,0
+NFR-02,tests/unit/test_nfr_stage0_process.py,non-deterministic output,0
+NFR-04,tests/unit/test_nfr_stage0_process.py,requirement without test,0
+NFR-06,tests/unit/test_nfr_stage0_process.py,missing privacy policy before data collection,0
+NFR-09,tests/unit/test_nfr_stage0_process.py,unpinned environment,0
+NFR-12,tests/unit/test_nfr_stage0_process.py,missing risk register,0
+FR-04,tests/unit/test_fr04_fr05_fr20_kotlin_parity.py,live quality logic in app diverges from core filter,0
+FR-05,tests/unit/test_fr04_fr05_fr20_kotlin_parity.py,app encryption incompatible with lab decryption,0
+FR-20,tests/unit/test_fr04_fr05_fr20_kotlin_parity.py,app audit chain incompatible with verifier,0
+FR-02,tests/unit/test_stage0_video_settings.py,video recorded with wrong resolution/fps/HDR undetected,0
+NFR-01,tests/unit/test_stage0_eye_target.py,relative noise gate measured with a wrong or optimistic method,0
+FR-04,tests/unit/test_stage0_quality_frames.py,quality filter threshold tuned on the data that judges it,0
+FR-06,tests/unit/test_stage0_quality_frames.py,blurred/badly exposed frames used in measurement,0
+FR-09,tests/unit/test_fr09_ellipse_ransac.py,eyelid/lash outliers bias the limbus centre,1
+FR-11,tests/unit/test_fr11_robust_aggregation.py,outlier frames or autocorrelation give a falsely narrow CI,1
+FR-09,tests/unit/test_stage1_rotation_synthetic.py,vector-to-rotation conversion biased by perspective shift of ellipse centre,1
+FR-09,tests/unit/test_stage1_robustness_synthetic.py,eyelid margin mistaken for limbus gives large silent error,1
+FR-08,tests/unit/test_stage1_training_tools.py,person-level leakage or duplicates between train/val/test,1
+FR-08,tests/unit/test_stage1_qc.py,mislabelled masks silently corrupt the segmentation model,1
+FR-08,tests/unit/test_fr08_postprocess.py,stray predicted iris islands produce 16-26 px edge errors,1
+FR-09,tests/unit/test_fr09_limbus_from_labels.py,lid-occluded limbus fit gives large silent error or refuses most eyes,1
+FR-09,tests/unit/test_fr09_limbus_refine.py,mask-level limbus precision limits centre accuracy (no sub-pixel on the original frame),1
+FR-06,tests/unit/test_fr06_blink.py,blink frames used in measurement (blink detection moved to stage 1 by ADR-17),1
+FR-08,tests/unit/test_fr08_segmenter.py,inference differs from training preprocessing or loads untrusted/incompatible weights silently,1
+FR-10,tests/unit/test_fr10_head_pose.py,wrong head-pose convention or silent guess when no face,1
+FR-10,tests/unit/test_head_pose_eval.py,head-pose accuracy reported without counting undetected faces,1
+FR-09,tests/unit/test_stage1_eye_frame.py,pipeline returns a number from a partial/failed stage instead of undetermined,1
+FR-12,tests/unit/test_stage2_ptosis.py,MRD1/MRD2 wrongly measured or guessed when glint is under the lid or margin missing,2
+FR-17,tests/unit/test_stage2_ptosis_decision.py,normal issued with one eye / near-threshold / ptosis missed (unilateral or bilateral),2
+FR-12,tests/unit/test_stage2_ptosis.py,severe ptosis (hidden glint or short limbus arc) reported as undetermined or missed instead of refer,2
+FR-08,tests/unit/test_lid_simulator.py,lid-lowering simulator mislabels or shifts content below the new margin,1
+FR-18,tests/unit/test_stage2_ptosis_report.py,report omits uncertainty/versions/disclaimer or invents values,2
+FR-13,tests/unit/test_stage3_tropia.py,strabismus deviation mis-measured or symmetric far-fixation referred as tropia,3
+FR-14,tests/unit/test_stage4_cover.py,cover/uncover events missed or mistimed or blink taken as cover; re-fixation movement mis-measured,4
+FR-15,tests/unit/test_stage5_gaze9.py,deviation per gaze position mis-measured or asymmetry missed/invented; head roll or missing positions mishandled,5
+FR-16,tests/unit/test_stage6_physio.py,pupil diameter/anisocoria/light response/nystagmus/NPC mis-measured or invented from insufficient data,6
+FR-17,tests/unit/test_stage6_session_analysis.py,session integration returns a decision from insufficient steps or frames,6
+FR-16,tests/integration/test_run_video.py,video pipeline mis-measures frames or hides failures,6
+FR-08,tests/unit/test_fr08_onnx_segmenter.py,ONNX/OpenCV segmenter diverges from the PyTorch model so runs without torch give different labels,1
+NFR-01,tests/unit/test_stage3_tropia.py,clinical validity claimed without patient data or doctor-frozen thresholds,3
+FR-12,tests/unit/test_stage2_gate.py,stage-2 gate claims a pass on synthetic/non-clinical/underpowered evidence or by point estimates,2
+FR-17,tests/unit/test_fr17_session_decision.py,session decision reports normal despite a skipped or inconclusive required module,2
+FR-13,tests/unit/test_stage3_decision_reliability.py,false-normal for a unilateral deviation above threshold under measurement noise,3
+NFR-11,tests/unit/test_nfr11_parallel_video.py,video processing exceeds 10 minutes or parallel run changes results,1
+FR-18,tests/unit/test_app_server.py,user-facing summary shows a plain normal for a photo or hides a quality problem,2
+FR-17,tests/unit/test_refractive_screen.py,refractive screen reports no signal or a false positive that hides non-refractive loss,2
+FR-17,tests/unit/test_refractive_screen.py,far-point estimate presented as a prescription or classified without its interval,2
+FR-17,tests/unit/test_webcam_distance.py,camera distance estimate used outside its reliable range or station config misapplied,2
+FR-12,tests/unit/test_ptosis_eval.py,lid margin measurement error vs manual annotations unreported or reported on a locked test set,2
+FR-13,tests/unit/test_tropia_nuisance.py,common fixation offset or kappa causes false refer or false normal in single-photo strabismus decision,3
+FR-17,tests/unit/test_ptosis_rule_analysis.py,ptosis decision interval narrower than real measurement error causes false refer or false normal,2
+FR-16,tests/unit/test_pupil_eval.py,pupil diameter or centre error vs manual masks unreported or refusals hidden,6
+FR-09,tests/unit/test_limbus_circle_fallback.py,short visible iris arc yields elongated ellipse refusal or wrong centre,1
+FR-12,tests/unit/test_ptosis_bias_fit.py,MRD1 calibration fitted on leaked cover or without person-level cross-validation hides ptosis or inflates accuracy,2
+FR-17,tests/unit/test_photorefraction_feasibility.py,flash photorefraction claimed feasible at a geometry where the pupil is dark or the response is ambiguous,6
+FR-17,capture_app/app/src/test/java/com/eyescreening/capture/FarPointMathTest.kt,far-point myopia estimate wrong because letter size distance or calibration math is incorrect,6
+FR-04,tests/unit/test_fr04_shot_quality.py,bad shot accepted as measurable input,0
+FR-04,tests/unit/test_platform_api.py,rejected or archive-only shot enters the decision,0
+FR-05,tests/unit/test_fr05_session_package_import.py,malicious or malformed session package,0
+FR-05,tests/unit/test_platform_api.py,imported package trusted without server re-check,0
+FR-17,tests/unit/test_fr17_shots_consensus.py,single or disagreeing shots produce a false normal,2
+FR-19,tests/unit/test_platform_api.py,examiner review changes or is lost against the system decision,3
+FR-20,tests/unit/test_platform_api.py,session audit chain tampering undetected,0
+NFR-06,tests/unit/test_platform_api.py,platform data exposed without PIN or path traversal,0
+FR-12,tests/unit/test_anterior.py,lid coverage or retraction measured wrongly (lid at limbus missed or normal lid flagged),2
+FR-17,tests/unit/test_anterior.py,redness or lid height decision gives normal under poor quality or one eye only,2
+FR-17,tests/unit/test_screen_tests.py,color vision or Amsler decision gives normal when control plate or one eye is missing,2
+FR-04,tests/unit/test_platform_api.py,live capture guidance and eye crop thresholds drift from acceptance limits,0
+FR-18,tests/unit/test_fr18_evidence_levels.py,evidence level or between-shot consistency misreported or overclaims,0
+FR-06,tests/unit/test_fr06_pathological_signs_not_rejected.py,a pathological sign (one eye nearly closed or gaze off) is rejected as a technical defect and hides the disease,0
+FR-04,tests/unit/test_fr04_provenance.py,gallery or edited photo enters the decision or a genuine camera photo is wrongly archived,0
+FR-04,tests/unit/test_threshold_parity.py,capture app and platform thresholds drift apart,0
+FR-04,tests/unit/test_design_tokens_contrast.py,unreadable text colors in light or dark theme,0
+FR-17,tests/unit/test_fr17_exam_density.py,a lower-resolution photo is wrongly used for strabismus or the user is not told how much closer to move,0
+FR-06,tests/unit/test_fr06_severe_gaze_not_rejected.py,a severe eye turn (iris at the corner) is rejected as one_eye and hides obvious strabismus,0

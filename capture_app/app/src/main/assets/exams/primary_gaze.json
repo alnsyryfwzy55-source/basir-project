@@ -1,0 +1,23 @@
+{
+  "id": "primary_gaze",
+  "version": "1.0",
+  "title_ar": "فحص الجفن والحول",
+  "desc_ar": "صور النظرة الأمامية بالفلاش مدخلاً لفحص الجفن والحول في المنصة",
+  "minutes": 2,
+  "crop_aspect": 2.0,
+  "steps": [
+    {
+      "id": "primary_gaze",
+      "title_ar": "النظرة الأمامية",
+      "instruction_ar": "أمسك الهاتف على بُعد نحو ٤٠ سم وقرّبه حتى يمتلئ الإطار بالعينين، وانظر مباشرة إلى عدسة الكاميرا ولا تحرّك رأسك.",
+      "camera": "back",
+      "torch": true,
+      "shots": 4,
+      "interval_ms": 350,
+      "cover": "none",
+      "gaze_v": "center",
+      "hold_ms": 900,
+      "require_glint": true
+    }
+  ]
+}
