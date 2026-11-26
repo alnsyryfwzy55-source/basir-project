@@ -1,4 +1,4 @@
-package com.eyescreening.basira
+package com.eyescreening.basir
 
 import android.content.Intent
 import android.graphics.Color
@@ -23,7 +23,7 @@ class SetupActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val prefs = getSharedPreferences("basira", MODE_PRIVATE)
+        val prefs = getSharedPreferences("basir", MODE_PRIVATE)
         val saved = prefs.getString("server", null)
         if (!intent.getBooleanExtra("change", false)) {                 // لا شاشة خادم عند البدء: التطبيق منصة على الهاتف (ADR-43)
             if (saved == null) prefs.edit().putString("server", LocalServer.MARKER).apply()
@@ -82,7 +82,7 @@ class SetupActivity : ComponentActivity() {
     private fun connect() {
         val url = ServerUrl.normalize(input.text?.toString())
         if (url == null) { msg.text = "العنوان غير صالح. اكتب عنوان الخادم مثل 192.168.0.229:8765"; return }
-        getSharedPreferences("basira", MODE_PRIVATE).edit().putString("server", url).apply()
+        getSharedPreferences("basir", MODE_PRIVATE).edit().putString("server", url).apply()
         startActivity(Intent(this, MainActivity::class.java)); finish()
     }
 }

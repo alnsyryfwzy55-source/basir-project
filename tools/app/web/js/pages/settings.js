@@ -5,7 +5,7 @@ import { ctx, theme } from '../main.js';
 import { device, screenScale, frontHfov } from '../device.js';
 
 export default async function (root) {
-  const bridge = window.BasiraBridge;
+  const bridge = window.BasirBridge;
   const cur = () => { let t = null; try { t = localStorage.getItem('basir-theme'); } catch {} return t || 'auto'; };
   const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'المظهر' });
   const paint = () => seg.replaceChildren(...[['auto', 'تلقائي'], ['light', 'فاتح'], ['dark', 'داكن']].map(([k, l]) => h('button', { 'aria-pressed': String(cur() === k), onclick: () => {

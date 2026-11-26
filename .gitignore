@@ -15,9 +15,9 @@ capture_app/build/
 capture_app/app/build/
 capture_app/local.properties
 capture_app/app/src/main/assets/face_landmarker.task
-basira_app/.gradle/
-basira_app/build/
-basira_app/app/build/
-basira_app/app/src/main/assets/basira_root/
-basira_app/app/src/main/assets/vendor_seed/
-basira_app/local.properties
+basir_app/.gradle/
+basir_app/build/
+basir_app/app/build/
+basir_app/app/src/main/assets/basir_root/
+basir_app/app/src/main/assets/vendor_seed/
+basir_app/local.properties

@@ -91,7 +91,7 @@ class PlatformApi:
         self.cfg = sq.load_cfg()
         self.dens = exam_density.load_cfg()
         self.prov_cfg = yaml.safe_load((ROOT / "configs" / "provenance_v1.yaml").read_text(encoding="utf-8"))
-        cpu = int(os.environ.get("BASIRA_MAX_WORKERS") or 0) or os.cpu_count() or 2      # على الهاتف يحدّه التطبيق (ADR-39)
+        cpu = int(os.environ.get("BASIR_MAX_WORKERS") or 0) or os.cpu_count() or 2      # على الهاتف يحدّه التطبيق (ADR-39)
         injected = segmenter is not None
         self._factory = (lambda: segmenter) if injected else self._load_seg
         self.upload_pool = _Pool(self._factory, 1 if injected else max(1, min(2, cpu // 2)))      # فحص الصور المرفوعة

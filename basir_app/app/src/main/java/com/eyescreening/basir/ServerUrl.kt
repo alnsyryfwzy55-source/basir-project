@@ -1,4 +1,4 @@
-package com.eyescreening.basira
+package com.eyescreening.basir
 
 import java.net.URI
 

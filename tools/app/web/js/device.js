@@ -1,12 +1,12 @@
-// معرفة الجهاز من التطبيق الأصلي (BasiraBridge.deviceInfo): حجم الشاشة الحقيقي وزاوية الكاميرا الأمامية، فلا يُسأل المستخدم عنهما أبداً (ADR-47).
+// معرفة الجهاز من التطبيق الأصلي (BasirBridge.deviceInfo): حجم الشاشة الحقيقي وزاوية الكاميرا الأمامية، فلا يُسأل المستخدم عنهما أبداً (ADR-47).
 // خارج التطبيق (متصفح) لا معلومات موثوقة: ترجع null وتعرض الفحوص رسالة «يعمل داخل تطبيق بصير».
 let cache;
 export function device() {
   if (cache !== undefined) return cache;
-  try { const raw = window.BasiraBridge?.deviceInfo?.(); cache = raw ? JSON.parse(raw) : null; } catch { cache = null; }
+  try { const raw = window.BasirBridge?.deviceInfo?.(); cache = raw ? JSON.parse(raw) : null; } catch { cache = null; }
   return cache;
 }
-export const inApp = () => !!window.BasiraBridge;
+export const inApp = () => !!window.BasirBridge;
 /** بكسل فعلي لكل ملم (من xdpi) وبكسل CSS لكل ملم؛ null إن لم يتوفر. */
 export function screenScale() {
   const d = device();

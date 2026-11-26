@@ -30,7 +30,7 @@ export default async function (root) {
       try {
         let pid = sel.value;
         if (mode === 'new') { if (!consent.checked) return toast('الموافقة على الفحص مطلوبة', true); pid = (await api.createPatient({ age_band: age.value, wears_correction: gl.checked, consent: true })).id; }
-        if (window.BasiraBridge?.hasNativeCapture?.()) return stepNative(pid);          // داخل تطبيق الهاتف: التصوير الأصلي (ADR-45)
+        if (window.BasirBridge?.hasNativeCapture?.()) return stepNative(pid);          // داخل تطبيق الهاتف: التصوير الأصلي (ADR-45)
         session = await api.createSession({ patient_id: pid });
         stepCapture();
       } catch (e) { toast(e.message, true); }
@@ -51,7 +51,7 @@ export default async function (root) {
   function stepNative(pid) {
     const msg = h('p', { class: 'small muted', 'aria-live': 'polite', style: 'min-height:1.4em' }), out = h('div', {});
     const btn = h('button', { class: 'btn primary lg', onclick: () => start() }, icon('camera'), 'فتح كاميرا التصوير');
-    window.__basiraCapture = async (r) => {
+    window.__basirCapture = async (r) => {
       btn.disabled = false;
       if (r.cancelled) { msg.textContent = 'أُلغي التصوير. يمكنك المحاولة من جديد.'; return; }
       if (r.error) { msg.textContent = ''; out.replaceChildren(h('div', { class: 'alert err' }, icon('alert'), h('p', {}, r.error))); return; }
@@ -59,7 +59,7 @@ export default async function (root) {
       msg.textContent = `استُلمت ${(r.results || []).length} صور (${ok} صالحة للقرار). يجري التحليل…`;
       try { await api.finalize(r.session_id); location.hash = '#/session/' + r.session_id; } catch (e) { toast(e.message, true); }
     };
-    function start() { btn.disabled = true; out.replaceChildren(); msg.textContent = 'تُفتح الكاميرا…'; window.BasiraBridge.startCapture(pid, 'primary_gaze'); }
+    function start() { btn.disabled = true; out.replaceChildren(); msg.textContent = 'تُفتح الكاميرا…'; window.BasirBridge.startCapture(pid, 'primary_gaze'); }
     box.replaceChildren(stepper(2), h('div', { class: 'card', style: 'max-width:640px' }, h('h2', {}, cfg.exam.title_ar || 'فحص الجفن والحول'),
       h('p', { class: 'muted' }, 'يصوّر شخصٌ آخر عينيك بالكاميرا الخلفية والفلاش. يرشدك التطبيق بالصوت حتى تكتمل الصور المطلوبة، ثم تظهر النتيجة هنا.'),
       h('ol', { class: 'small', style: 'padding-inline-start:1.2rem' }, h('li', {}, 'اجلس في مكان مضيء بلا نافذة خلفك، وانظر مباشرة إلى عدسة الكاميرا.'), h('li', {}, 'اطلب من المصوّر تقريب الهاتف حتى يرضى التطبيق (يظهر ذلك بالمعايير).'), h('li', {}, 'تُلتقط الصور تلقائياً، ويمكنك حذف أي صورة وإعادتها.')),
@@ -73,8 +73,8 @@ export default async function (root) {
   }
   (async () => {                                                                  // الفحص الذاتي: لا نموذج مفحوص؛ الملف الشخصي منذ أول تشغيل
     const pid = ctx.profile.id;
-    if (window.BasiraBridge?.hasNativeCapture?.()) return stepNative(pid);
+    if (window.BasirBridge?.hasNativeCapture?.()) return stepNative(pid);
     try { session = await api.createSession({ patient_id: pid }); stepCapture(); } catch (e) { toast(e.message, true); }
   })();
-  return () => { cam?.destroy(); if (window.__basiraCapture) delete window.__basiraCapture; };
+  return () => { cam?.destroy(); if (window.__basirCapture) delete window.__basirCapture; };
 }

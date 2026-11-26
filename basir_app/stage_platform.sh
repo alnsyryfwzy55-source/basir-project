@@ -3,7 +3,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
-OUT="$HERE/app/src/main/assets/basira_root"
+OUT="$HERE/app/src/main/assets/basir_root"
 rm -rf "$OUT"
 mkdir -p "$OUT/capture_app/app/src/main/assets/exams" "$OUT/models"
 cp -r "$REPO/core" "$REPO/configs" "$REPO/tools" "$OUT/"

@@ -18,7 +18,7 @@ def start(root: str, data: str, port: int = 8765) -> int:
     global _srv
     if _srv is not None:
         return _srv.server_address[1]
-    os.environ.setdefault("BASIRA_MAX_WORKERS", "2")          # ذاكرة الهاتف: نسختان من المقسِّم كحد أقصى
+    os.environ.setdefault("BASIR_MAX_WORKERS", "2")          # ذاكرة الهاتف: نسختان من المقسِّم كحد أقصى
     root_p = Path(root)
     if str(root_p) not in sys.path:
         sys.path.insert(0, str(root_p))
@@ -47,7 +47,7 @@ def start(root: str, data: str, port: int = 8765) -> int:
         except Exception:                                       # الفحص الذاتي معلوماتي فقط
             pass
 
-    threading.Thread(target=srv.serve_forever, daemon=True, name="basira-http").start()
-    threading.Thread(target=_health, daemon=True, name="basira-selfcheck").start()
+    threading.Thread(target=srv.serve_forever, daemon=True, name="basir-http").start()
+    threading.Thread(target=_health, daemon=True, name="basir-selfcheck").start()
     _srv = srv
     return srv.server_address[1]

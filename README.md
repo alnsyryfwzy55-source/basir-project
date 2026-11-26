@@ -45,11 +45,13 @@ python -m tools.app.server --weights models/model_best_1.onnx --https --pin 1234
 
 يطبع الخادم رابط الحاسوب ورابط الهاتف (الشبكة نفسها)؛ المتصفح يشترط HTTPS لتشغيل الكاميرا.
 
-**تطبيق أندرويد (يعمل مستقلاً):** يُبنى بـ GitHub Actions (المهمة `basira-apk`) أو محلياً:
+**تنزيل التطبيق جاهزاً:** [basir.apk](../../releases/latest/download/basir.apk) من صفحة Releases (يُحدَّث آلياً مع كل تعديل). ثبّته على هاتف أندرويد 9 أو أحدث (64 بت)؛ حجمه نحو 120 ميغابايت لأنه يحمل نواة المعالجة والنموذج داخله ليعمل دون إنترنت.
+
+**تطبيق أندرويد (يعمل مستقلاً):** يُبنى بـ GitHub Actions (المهمة `basir-apk`) أو محلياً:
 
 ```bash
-bash basira_app/stage_platform.sh      # ينسخ النواة والنموذج إلى assets
-cd basira_app && gradle :app:assembleDebug
+bash basir_app/stage_platform.sh      # ينسخ النواة والنموذج إلى assets
+cd basir_app && gradle :app:assembleDebug
 ```
 
 ## الاختبارات
@@ -70,7 +72,7 @@ python tools/check_traceability.py  # كل متطلب مرتبط باختبار
 | `tools/app/` | المنصة المحلية (خادم + واجهة ويب) و`tools/va_server.py` لاختبارات الشاشة |
 | `configs/` | العتبات والبروتوكولات المرقّمة |
 | `models/` | نموذج التقسيم `model_best_1.onnx` |
-| `basira_app/`، `capture_app/` | تطبيق أندرويد (WebView + Chaquopy) ووحدة التصوير الأصلية (CameraX) |
+| `basir_app/`، `capture_app/` | تطبيق أندرويد (WebView + Chaquopy) ووحدة التصوير الأصلية (CameraX) |
 | `training/`، `synthetic/`، `bench/` | تدريب وتقييم التقسيم، مولّدات اصطناعية، سكربتات المحاكاة والتحقق |
 | `tests/` | اختبارات الوحدة والملفات الذهبية والمتصفح |
 | `docs/` | المواصفة، الحالة، القرارات، الأدلة والبحوث، سياسة الخصوصية |

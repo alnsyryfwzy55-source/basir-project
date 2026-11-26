@@ -1,4 +1,4 @@
-package com.eyescreening.basira
+package com.eyescreening.basir
 
 import android.content.Context
 import android.hardware.camera2.CameraCharacteristics

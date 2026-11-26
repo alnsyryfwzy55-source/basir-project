@@ -4,7 +4,7 @@ const B = 'http://127.0.0.1:' + (process.env.PORT || 8811);
 (async () => {
   const b = await chromium.launch({ args: ['--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const c = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.6, isMobile: true, permissions: ['camera'] });
-  await c.addInitScript(() => { window.BasiraBridge = { deviceInfo: () => JSON.stringify({ xdpi: 400, ydpi: 400, frontHfovDeg: 70, frontHfovSource: 'default' }), mode: () => 'local', version: () => '1', hasNativeCapture: () => false }; });
+  await c.addInitScript(() => { window.BasirBridge = { deviceInfo: () => JSON.stringify({ xdpi: 400, ydpi: 400, frontHfovDeg: 70, frontHfovSource: 'default' }), mode: () => 'local', version: () => '1', hasNativeCapture: () => false }; });
   const p = await c.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   await p.goto(B + '/#/welcome'); await p.waitForTimeout(800);

@@ -1,4 +1,4 @@
-package com.eyescreening.basira
+package com.eyescreening.basir
 
 import android.content.Context
 import com.chaquo.python.Python
@@ -16,8 +16,8 @@ object LocalServer {
     @Synchronized
     fun ensure(ctx: Context, status: (String) -> Unit = {}): Int {
         if (port != 0) return port
-        val root = File(ctx.filesDir, "basira_root")
-        val stamp = File(ctx.filesDir, "basira_root.stamp")
+        val root = File(ctx.filesDir, "basir_root")
+        val stamp = File(ctx.filesDir, "basir_root.stamp")
         val want = try {
             val pi = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
             "${pi.lastUpdateTime}-${pi.versionName}"
@@ -25,13 +25,13 @@ object LocalServer {
         if (!root.exists() || !stamp.exists() || stamp.readText() != want) {
             status("تجهيز النموذج والنواة (مرة واحدة)…")
             root.deleteRecursively()
-            copyAsset(ctx, "basira_root", root)
+            copyAsset(ctx, "basir_root", root)
             stamp.writeText(want)
         }
         status("تشغيل المحرك…")
         if (!Python.isStarted()) Python.start(AndroidPlatform(ctx))
         val data = File(ctx.filesDir, "data").apply { mkdirs() }
-        port = Python.getInstance().getModule("basira_host").callAttr("start", root.absolutePath, data.absolutePath, 8765).toInt()
+        port = Python.getInstance().getModule("basir_host").callAttr("start", root.absolutePath, data.absolutePath, 8765).toInt()
         return port
     }
 

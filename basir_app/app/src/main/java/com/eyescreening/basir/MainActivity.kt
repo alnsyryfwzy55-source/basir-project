@@ -1,4 +1,4 @@
-package com.eyescreening.basira
+package com.eyescreening.basir
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
         val pkg = r.data?.getStringExtra("package")
         if (r.resultCode == RESULT_OK && pkg != null) importPackage(File(pkg)) else jsCapture("{\"cancelled\":true}")
     }
-    private fun jsCapture(json: String) = web.evaluateJavascript("window.__basiraCapture&&window.__basiraCapture($json)", null)
+    private fun jsCapture(json: String) = web.evaluateJavascript("window.__basirCapture&&window.__basirCapture($json)", null)
 
     /** حزمة التصوير الأصلي تُستورد إلى المنصة المحلية نفسها: المنصة (نواة بايثون) هي المحكّم، والتطبيق الأصلي إرشاد فقط. */
     private fun importPackage(zip: File) {
@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val prefs = getSharedPreferences("basira", MODE_PRIVATE)
+        val prefs = getSharedPreferences("basir", MODE_PRIVATE)
         val saved = prefs.getString("server", null) ?: LocalServer.MARKER.also { prefs.edit().putString("server", it).apply() }
         local = saved == LocalServer.MARKER
         server = if (local) "http://127.0.0.1:8765/" else saved
@@ -106,10 +106,10 @@ class MainActivity : ComponentActivity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             cacheMode = WebSettings.LOAD_DEFAULT
             setSupportZoom(false)
-            userAgentString = userAgentString + " BasiraApp/2.0"
+            userAgentString = userAgentString + " BasirApp/2.0"
         }
         CookieManager.getInstance().setAcceptCookie(true)
-        web.addJavascriptInterface(Bridge(), "BasiraBridge")
+        web.addJavascriptInterface(Bridge(), "BasirBridge")
         web.webViewClient = object : WebViewClient() {
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
                 // شهادة ذاتية التوقيع لخادم المستخدم نفسه فقط
@@ -131,7 +131,7 @@ class MainActivity : ComponentActivity() {
             }
 
             override fun onPageFinished(view: WebView, url: String?) {
-                view.evaluateJavascript("window.__BASIRA_APP__=true;window.print=function(){BasiraBridge.print()};", null)
+                view.evaluateJavascript("window.__BASIR_APP__=true;window.print=function(){BasirBridge.print()};", null)
             }
         }
         web.webChromeClient = object : WebChromeClient() {
@@ -191,15 +191,15 @@ class MainActivity : ComponentActivity() {
             <body style="margin:0;background:#0b2f73;color:#fff;font-family:sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box">
             <div><h2>تعذّر تشغيل المنصة</h2>
             <p style="opacity:.85">${detail ?: if (local) "أعد المحاولة، وإن تكرر أعد تشغيل التطبيق." else "تأكد أن المنصة تعمل على الحاسوب وأن الهاتف على الشبكة نفسها، ثم أعد المحاولة."}</p>
-            <p><button style="font-size:18px;padding:12px 28px;border:0;border-radius:12px;background:#fff;color:#074a9e" onclick="BasiraBridge.retry()">إعادة المحاولة</button></p>
-            ${if (local) "" else "<p><button style=\"font-size:16px;padding:10px 24px;border:1px solid #fff;border-radius:12px;background:transparent;color:#fff\" onclick=\"BasiraBridge.changeServer()\">تغيير عنوان الخادم</button></p>"}</div></body></html>"""
+            <p><button style="font-size:18px;padding:12px 28px;border:0;border-radius:12px;background:#fff;color:#074a9e" onclick="BasirBridge.retry()">إعادة المحاولة</button></p>
+            ${if (local) "" else "<p><button style=\"font-size:16px;padding:10px 24px;border:1px solid #fff;border-radius:12px;background:transparent;color:#fff\" onclick=\"BasirBridge.changeServer()\">تغيير عنوان الخادم</button></p>"}</div></body></html>"""
         web.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
     }
 
     private fun doPrint() {
         val pm = getSystemService(PRINT_SERVICE) as PrintManager
-        val adapter = web.createPrintDocumentAdapter("Basira-report")
-        pm.print("Basira report", adapter, PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
+        val adapter = web.createPrintDocumentAdapter("Basir-report")
+        pm.print("Basir report", adapter, PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
     }
 
     inner class Bridge {
@@ -220,7 +220,7 @@ class MainActivity : ComponentActivity() {
         }
         @JavascriptInterface fun mode(): String = if (local) "local" else "remote"
         @JavascriptInterface fun useLocal() {
-            getSharedPreferences("basira", MODE_PRIVATE).edit().putString("server", LocalServer.MARKER).apply()
+            getSharedPreferences("basir", MODE_PRIVATE).edit().putString("server", LocalServer.MARKER).apply()
             runOnUiThread { startActivity(Intent(this@MainActivity, MainActivity::class.java)); finish() }
         }
     }

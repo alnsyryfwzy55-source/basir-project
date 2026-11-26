@@ -1,4 +1,4 @@
-package com.eyescreening.basira
+package com.eyescreening.basir
 
 import org.junit.Assert.*
 import org.junit.Test

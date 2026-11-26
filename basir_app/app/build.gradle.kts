@@ -4,10 +4,10 @@ plugins {
     id("com.chaquo.python")
 }
 android {
-    namespace = "com.eyescreening.basira"
+    namespace = "com.eyescreening.basir"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.eyescreening.basira"
+        applicationId = "com.eyescreening.basir"
         minSdk = 28                                               // يوحَّد مع وحدة التصوير (CameraX وMediaPipe)
         targetSdk = 34
         versionCode = 2
@@ -38,11 +38,11 @@ chaquopy {
     }
 }
 
-// نواة بايثون والنموذج تُجهَّز في assets/basira_root بسكربت stage_platform.sh (يشغله CI قبل البناء)
+// نواة بايثون والنموذج تُجهَّز في assets/basir_root بسكربت stage_platform.sh (يشغله CI قبل البناء)
 tasks.named("preBuild") {
     doFirst {
-        val model = file("src/main/assets/basira_root/models/model_best_1.onnx")
-        if (!model.exists()) throw GradleException("شغّل basira_app/stage_platform.sh أولاً لتجهيز النواة والنموذج داخل assets")
+        val model = file("src/main/assets/basir_root/models/model_best_1.onnx")
+        if (!model.exists()) throw GradleException("شغّل basir_app/stage_platform.sh أولاً لتجهيز النواة والنموذج داخل assets")
     }
 }
 

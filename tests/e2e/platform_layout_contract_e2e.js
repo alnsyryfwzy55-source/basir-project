@@ -6,7 +6,7 @@ const VPS = [[320, 568], [360, 740], [390, 844], [412, 915], [768, 1024]];
   const b = await chromium.launch({ args: ['--no-sandbox'] }); let bad = 0; const errs = [];
   for (const [w, h] of VPS) {
     const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: w < 700 });
-    await c.addInitScript(() => { window.BasiraBridge = { deviceInfo: () => JSON.stringify({ xdpi: 400, ydpi: 400, frontHfovDeg: 70, frontHfovSource: 'default' }), mode: () => 'local', version: () => '1', hasNativeCapture: () => false }; });
+    await c.addInitScript(() => { window.BasirBridge = { deviceInfo: () => JSON.stringify({ xdpi: 400, ydpi: 400, frontHfovDeg: 70, frontHfovSource: 'default' }), mode: () => 'local', version: () => '1', hasNativeCapture: () => false }; });
     const p = await c.newPage();
     p.on('pageerror', (e) => errs.push(`${w}: ${e.message}`)); p.on('response', (r) => { if (r.status() >= 400) errs.push(`${w}: ${r.status()} ${r.url()}`); });
     await p.goto(B + '/#/welcome'); await p.waitForTimeout(800);
