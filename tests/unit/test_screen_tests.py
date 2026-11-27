@@ -123,3 +123,13 @@ def test_amsler_decision_rules():
     assert decide_amsler({"OD": {"marks": [], "answers": {"no_center": True}}}, 20)["decision"] == "refer"
     s = amsler_summary(r)
     assert s["overall"]["level"] == "refer" and len(s["items"]) == 2
+
+
+def test_fr17_near_acuity_session_at_40cm_is_accepted():
+    """حدة البصر القريبة تبدأ بـ 40 سم؛ كان الخادم يرفض أي مسافة دون 1 م فتظهر رسالة حمراء ولا يبدأ الفحص."""
+    from tools.va_server import Session
+    s = Session(400.0, 15.7, (1440, 3040), seed=1)
+    assert s.lo < s.hi and s.hi - s.lo >= 0.8
+    import pytest
+    with pytest.raises(ValueError):
+        Session(100.0, 15.7, (1440, 3040), seed=1)

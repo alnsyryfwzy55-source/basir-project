@@ -26,6 +26,15 @@ export default async function (root) {
       tech.replaceChildren(h('div', { class: 'row' }, hc.checks.map((c) => h('span', { class: 'chip ' + (c.ok ? 'ok' : 'unsure') }, `${c.name}: ${c.ok ? 'جاهز' : 'غير متاح'}`))),
         h('div', { class: 'row small', dir: 'ltr', style: 'justify-content:flex-start;margin-top:.6rem' }, [['شاشة', screenScale() ? Math.round(device().xdpi) + ' dpi' : 'غير معروفة'], ['كاميرا أمامية', frontHfov().deg.toFixed(0) + '° (' + frontHfov().source + ')'], ['جهاز', device()?.model || '—']].map(([k, x]) => h('span', { class: 'chip' }, `${k}: ${x}`))),
         h('div', { class: 'row small', dir: 'ltr', style: 'justify-content:flex-start;margin-top:.6rem' }, Object.entries(ctx.config.versions).map(([k, x]) => h('span', { class: 'chip' }, `${k}: ${x}`))));
+      const diagOut = h('pre', { class: 'small', dir: 'ltr', style: 'white-space:pre-wrap;max-height:16rem;overflow:auto;margin-top:.6rem', hidden: true });
+      tech.append(h('button', { class: 'btn', style: 'margin-top:.8rem', onclick: async () => {
+        try {
+          const r = await (await fetch('/api/p/diag')).json();
+          diagOut.textContent = 'libs: ' + JSON.stringify(r.libs) + '\n\n[crash]\n' + (r.crash || '-') + '\n\n[log]\n' + (r.log || '-');
+          diagOut.hidden = false;
+          try { await navigator.clipboard.writeText(diagOut.textContent); toast('نُسخ تقرير الأعطال', false); } catch {}
+        } catch (e) { diagOut.textContent = e.message; diagOut.hidden = false; }
+      } }, icon('file'), 'عرض ونسخ تقرير الأعطال'), diagOut);
     } catch (e) { tech.textContent = e.message; }
   } }, h('summary', {}, icon('file'), 'معلومات تقنية للدعم'), tech);
   root.append(h('div', { class: 'grid' }, h('h1', {}, 'الإعدادات'),

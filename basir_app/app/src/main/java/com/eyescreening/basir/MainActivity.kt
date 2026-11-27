@@ -57,6 +57,18 @@ class MainActivity : ComponentActivity() {
         val pkg = r.data?.getStringExtra("package")
         if (r.resultCode == RESULT_OK && pkg != null) importPackage(File(pkg)) else jsCapture("{\"cancelled\":true}")
     }
+    /** يكتب أي استثناء غير ملتقَط في data/crash.log ليظهر في الإعدادات (تقرير الأعطال) ثم يترك النظام يتصرف. */
+    private fun installCrashLog() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            try {
+                val dir = File(filesDir, "data").apply { mkdirs() }
+                File(dir, "crash.log").appendText("--- ${java.util.Date()} thread=${t.name}\n${android.util.Log.getStackTraceString(e)}\n")
+            } catch (_: Throwable) {}
+            previous?.uncaughtException(t, e)
+        }
+    }
+
     private fun jsCapture(json: String) = web.evaluateJavascript("window.__basirCapture&&window.__basirCapture($json)", null)
 
     /** حزمة التصوير الأصلي تُستورد إلى المنصة المحلية نفسها: المنصة (نواة بايثون) هي المحكّم، والتطبيق الأصلي إرشاد فقط. */
@@ -84,6 +96,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        installCrashLog()
         val prefs = getSharedPreferences("basir", MODE_PRIVATE)
         val saved = prefs.getString("server", null) ?: LocalServer.MARKER.also { prefs.edit().putString("server", it).apply() }
         local = saved == LocalServer.MARKER

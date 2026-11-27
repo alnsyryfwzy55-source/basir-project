@@ -31,8 +31,8 @@ SWITCH_MSG = {"OS": "غطِّ العين اليمنى الآن (بالكف دو�
 
 class Session:
     def __init__(self, distance_mm, px_per_mm, screen_px, seed, oracle=False, pinhole=False, wears_correction=False):
-        if not (1000 <= distance_mm <= 8000):
-            raise ValueError("distance must be between 1 m and 8 m")
+        if not (250 <= distance_mm <= 8000):                                   # من 25 سم (حدة القريب بالذراع) إلى 8 م (البعيد)
+            raise ValueError("distance must be between 0.25 m and 8 m")
         if not (1.0 <= px_per_mm <= 30.0):
             raise ValueError("calibration implausible: px/mm must be between 1 and 30 (check the card width)")
         self.distance_mm, self.px_per_mm, self.oracle = distance_mm, px_per_mm, oracle

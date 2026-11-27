@@ -84,3 +84,4 @@ FR-04,tests/unit/test_threshold_parity.py,capture app and platform thresholds dr
 FR-04,tests/unit/test_design_tokens_contrast.py,unreadable text colors in light or dark theme,0
 FR-17,tests/unit/test_fr17_exam_density.py,a lower-resolution photo is wrongly used for strabismus or the user is not told how much closer to move,0
 FR-06,tests/unit/test_fr06_severe_gaze_not_rejected.py,a severe eye turn (iris at the corner) is rejected as one_eye and hides obvious strabismus,0
+FR-18,tests/unit/test_fr18_apk_staging.py,analysis fails inside the phone app (missing module),0

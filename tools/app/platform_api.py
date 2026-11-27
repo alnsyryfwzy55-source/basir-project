@@ -222,6 +222,20 @@ class PlatformApi:
     def _route(self, method, p, q, headers, body, client_ip=""):
         if p == "/state" and method == "GET":
             return self._j({"app": "basir", "auth_required": bool(self.pin), "authed": self.authed(headers), "weights_ok": self.weights.exists()})
+        if p == "/diag" and method == "GET":                                      # تقرير أعطال للدعم: إصدارات المكتبات وآخر ما كُتب في سجل الأخطاء
+            if self.pin and not self.authed(headers):
+                return self._j({"error": "unauthorized"}, 401)
+            out: dict = {"libs": {}, "log": "", "crash": ""}
+            for mod in ("numpy", "scipy", "cv2", "yaml"):
+                try:
+                    out["libs"][mod] = str(__import__(mod).__version__)
+                except Exception as e:
+                    out["libs"][mod] = f"unavailable: {type(e).__name__}"
+            for key, name in (("log", "diag.log"), ("crash", "crash.log")):
+                f = self.data / name
+                if f.is_file():
+                    out[key] = f.read_text(encoding="utf-8", errors="replace")[-6000:]
+            return self._j(out)
         if p == "/login" and method == "POST":
             pin = str(self._body_json(body).get("pin", ""))
             if self.pin and hmac.compare_digest(pin.encode(), self.pin.encode()):

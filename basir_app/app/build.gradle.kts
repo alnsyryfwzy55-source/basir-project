@@ -10,8 +10,8 @@ android {
         applicationId = "com.eyescreening.basir"
         minSdk = 28                                               // يوحَّد مع وحدة التصوير (CameraX وMediaPipe)
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "2.0.1"
         ndk { abiFilters += listOf((project.findProperty("abi") as String?) ?: "arm64-v8a") }   // الافتراضي 64 بت للهواتف؛ x86_64 لاختبار المحاكي في CI                  // هواتف 64 بت فقط: يبقي الحجم معقولاً (OpenCV وSciPy وNumPy)
     }
     signingConfigs {
